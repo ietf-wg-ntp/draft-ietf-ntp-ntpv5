@@ -1789,6 +1789,11 @@ Tx  | 0  |    | t3'|      | 0  |    | t3 |      | 0  |    |t11'|
         specified for NTPv4 (i.e. NTPv4 New Cookie, NTPv4 Server Negotiation,
         and NTPv4 Port Negotiation) are reused for NTPv5.</t>
 
+      <t>An NTS-KE server supporting NTPv5 MUST include at most one NTP
+        Protocol ID in its NTS Next Protocol Negotiation response record. If
+        the client offers multiple NTP versions supported by the server, the
+        server SHOULD select the highest version.</t>
+
       <t>The NTS extension fields specified for NTPv4 are compatible with
         NTPv5. No new extension fields are specified.</t>
 
