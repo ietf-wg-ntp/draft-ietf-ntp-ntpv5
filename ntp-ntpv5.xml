@@ -967,10 +967,13 @@
           server's list do not need to have the same order as in the reference
           IDs list.</t>
 
-        <t>The Flags fields can contain the following flag:
+        <t>The Flags fields can contain the following flags:
 
           <list style="hanging">
-            <t hangText="0x1: Authenticated"><vspace/>
+            <t hangText="0x1: Last Source"><vspace/>
+              This flag indicates this source is the last source in the
+              server's list.</t>
+            <t hangText="0x2: Authenticated"><vspace/>
               This flag indicates the time source is authenticated, e.g. by the
               MAC extension field, or NTS.</t>
           </list>
