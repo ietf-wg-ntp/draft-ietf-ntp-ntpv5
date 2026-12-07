@@ -904,8 +904,8 @@
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 | Type = [[TBD]] (draft 0xF50A) |             Length            |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|     Index     |                                               |
-+-+-+-+-+-+-+-+-+                                               +
+|                             Index                             |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 .                                                               .
 .                        Padding (variable)                     .
 .                                                               .
@@ -915,9 +915,10 @@
 
         <t>The request extension field specifies the index of the first
           requested source identifier in the server's list, starting at 0. The
-          length of data (1 plus padding length) in the request extension field
-          MUST be at least 20 octets to have room for at least one source
-          identifier in the response, and be divisible by 4 octets.</t>
+          length of data (4 octets plus the padding length) in the request
+          extension field MUST be at least 20 octets to have room for at least
+          one source identifier in the response, and be divisible by 4
+          octets.</t>
 
         <t>The format of the Time Sources Response Extension Field is shown in
           Figure <xref format="counter"
