@@ -363,7 +363,7 @@
         of -2 represents 2^-2 (0.25 seconds).</t>
     </section>
 
-    <section title="Message Format">
+    <section title="Message Format" anchor="message-format-section">
       <t>NTPv5 servers and clients exchange messages as UDP datagrams. Clients
         send requests to servers and servers send them back responses. The
         server's UDP port in NTP messages is 123, as assigned by IANA. The
@@ -541,7 +541,7 @@
         by 4 octets.</t>
     </section>
 
-    <section title="Extension Fields">
+    <section title="Extension Fields" anchor="extension-fields-section">
       <t>The format of NTPv5 extension fields is shown in Figure <xref
           format="counter" target="extension-field"/>.</t>
 
@@ -589,7 +589,7 @@
         other NTP servers, also the Reference IDs Request and Reference IDs
         Response extension fields.</t>
 
-      <section title="Draft Identification Extension Field">
+      <section title="Draft Identification Extension Field" anchor="draft-id-section">
         <t>Note to the editors: this section must be removed before final publication.</t>
 
         <t>This field, with type 0xF5FF, is used to indicate which draft of the specification
@@ -2156,5 +2156,78 @@ Tx  | 0  |    | t3'|      | 0  |    | t3 |      | 0  |    |t11'|
       </reference>
 
     </references>
+
+    <section anchor="optional-features-appendix" title="Optional Features in NTPv5">
+      <t>This appendix lists the optional features defined in NTPv5. Implementations can
+        choose whether to support these features or not.</t>
+
+      <t>
+        <list style="symbols">
+          <t>Interleaved Mode: Allows servers to provide a more accurate
+            transmit timestamp for a previous response using a server cookie
+            (<xref target="measurement-modes"/>).</t>
+
+          <t>Header Flags: Optional behavior is provided via the Unsynchronized,
+            Interleaved Mode, and Authentication NAK flags in the header; flags
+            are set to zero when not supported
+            (<xref target="message-format-section"/>).</t>
+
+          <t>Server Information Extension Field: Allows servers to report which
+            NTP versions and header flags they support
+            (<xref target="server-information-extension-field"/>).</t>
+
+          <t>Alternative Timescales: Supports requesting and receiving
+            timestamps in timescales other than UTC, such as TAI and UT1
+            (<xref target="message-format-section"/>).</t>
+
+          <t>Network Time Security (NTS): Provides server authentication,
+            replay protection, and secure key establishment using NTS-KE
+            (<xref target="network-time-security"/>).</t>
+
+          <t>Message Authentication Code (MAC) Extension Field: Authenticates
+            NTPv5 messages using a symmetric key
+            (<xref target="mac-extension-field"/>).</t>
+
+          <t>Time Sources Request and Response Extension Fields: Allows clients
+            to query a server's active time sources for monitoring and
+            debugging (<xref target="time-sources-extension-fields"/>).</t>
+
+          <t>Correction Extension Field: Enables intermediate network devices
+            such as switches and routers to report variable forwarding delays
+            to improve synchronization accuracy
+            (<xref target="correction-extension-field"/>).</t>
+
+          <t>Reference Timestamp Extension Field: Conveys the timestamp of the
+            server's last clock update
+            (<xref target="reference-timestamp-extension-field"/>).</t>
+
+          <t>Monotonic Receive Timestamp Extension Field: Provides an
+            additional receive timestamp from an uncorrected clock for separate
+            frequency transfer
+            (<xref target="monotonic-receive-timestamp-extension-field"/>).</t>
+
+          <t>Secondary Receive Timestamp Extension Field: Returns the request's
+            receive timestamp in an additional timescale to calculate offsets
+            between timescales
+            (<xref target="secondary-receive-timestamp-extension-field"/>).</t>
+
+          <t>NTPv4 Extension Fields: Existing extension fields defined
+            for NTPv4 can be included in NTPv5 messages
+            (<xref target="extension-fields-section"/>).</t>
+
+          <t>Backward-Compatible Version Negotiation: Allows dual-version
+            clients and servers to detect NTPv5 support over previous NTP
+            versions using a special reference timestamp value
+            (<xref target="negotiation"/>).</t>
+
+          <t>Draft Identification Extension Field: Identifies the specific
+            draft version an implementation is based on; this field is
+            temporary and is intended to be removed before final publication
+            (<xref target="draft-id-section"/>).</t>
+        </list>
+      </t>
+    </section>
+
+
   </back>
 </rfc>
